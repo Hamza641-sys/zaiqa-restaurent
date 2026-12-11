@@ -27,6 +27,7 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
     return () => unsub()
   }, [])
 
+  // Show default UI immediately (no blank flash), update when Firestore responds
   return (
     <SiteSettingsContext.Provider value={{ settings, loading }}>
       {children}
