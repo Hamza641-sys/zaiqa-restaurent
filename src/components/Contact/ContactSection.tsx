@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Phone, MapPin, Clock, Mail, Send, CheckCircle, Loader } from 'lucide-react'
 import { sendContactMessage } from '../../firebase/firestore'
@@ -64,7 +64,7 @@ export default function ContactSection() {
               {
                 icon: <MapPin size={26} />,
                 title: 'Find Us',
-                lines: ['ذوالفقیف حسون', 'Pakistan'],
+                lines: ['شاہد لطیف', 'Pakistan'],
                 action: 'https://maps.google.com',
                 actionLabel: 'Get Directions',
               },

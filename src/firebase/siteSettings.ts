@@ -1,4 +1,4 @@
-import { doc, setDoc, onSnapshot, Timestamp } from 'firebase/firestore'
+﻿import { doc, setDoc, onSnapshot, Timestamp } from 'firebase/firestore'
 import { db } from './config'
 
 // ════════════════════════════════════════════════════════
@@ -85,8 +85,8 @@ export const defaultSettings: SiteSettings = {
     phone1: '0333-5977007',
     phone2: '0336-9000480',
     email: 'info@zaiqarestaurant.pk',
-    address: 'ذوالفقیف حسون، Pakistan',
-    addressUrdu: 'ذوالفقیف حسون',
+    address: 'شاہد لطیف، Pakistan',
+    addressUrdu: 'شاہد لطیف',
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d212647.49885685783!2d73.00647!3d33.72148!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6789f3d5e35b1127!2sIslamabad!5e0!3m2!1sen!2s!4v1703001234567',
     openingHours: '11:00 AM – 11:00 PM',
     openingDays: 'Open Daily (Mon – Sun)',
@@ -112,7 +112,7 @@ export const defaultSettings: SiteSettings = {
     photo2Caption: 'Every serving with care and passion',
     photo3: '/chef3.jpg',
     photo3Caption: 'The complete Zaiqa experience',
-    chefName: 'ذوالفقیف حسون',
+    chefName: 'شاہد لطیف',
     chefTitle: 'Founder & Head Chef',
     storyPara1: "At ذائقہ, every dish tells a story. Our head chef has spent over 15 years perfecting the art of authentic Pakistani cuisine — from slow-cooked Kabuli Pulao to the bold, smoky Karahi that keeps our customers coming back day after day.",
     storyPara2: "Our specialty, the Kabuli Pulao, is lovingly prepared each morning with hand-selected long-grain rice, slow-braised meat, sweet carrots, and plump raisins. It's not just a dish — it's a tradition.",

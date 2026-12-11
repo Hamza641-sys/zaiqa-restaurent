@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   ShoppingBag, Calendar, TrendingUp, ChefHat, Loader,
@@ -534,7 +534,7 @@ function ChefInfoTab({ settings }: { settings: SiteSettings }) {
   return (
     <FormCard title="Chef Info & About Text" desc="Name, title, story paragraphs, and quote shown on the About/Home page." onSave={save} saving={saving}>
       <div className="admin2__form-grid">
-        <Field label="Chef Name (Urdu)" value={form.chefName} onChange={v=>setForm(f=>({...f,chefName:v}))} urdu placeholder="ذوالفقیف حسون" />
+        <Field label="Chef Name (Urdu)" value={form.chefName} onChange={v=>setForm(f=>({...f,chefName:v}))} urdu placeholder="شاہد لطیف" />
         <Field label="Chef Title" value={form.chefTitle} onChange={v=>setForm(f=>({...f,chefTitle:v}))} placeholder="Founder & Head Chef" />
         <Field label="Years of Experience" value={form.yearsExp} onChange={v=>setForm(f=>({...f,yearsExp:v}))} placeholder="15+" />
       </div>
