@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Phone, MapPin, Clock, Star, ChevronDown, Utensils, Award } from 'lucide-react'
+import { useSiteSettings } from '../../context/SiteSettingsContext'
 import './Hero.css'
 
 const stats = [
@@ -11,19 +12,16 @@ const stats = [
   { icon: <Clock size={20} />, value: '11am–11pm', label: 'Open Daily' },
 ]
 
-// High-quality food images for slideshow
-const heroImages = [
-  'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=1600&q=85',
-  'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1600&q=85',
-  'https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=1600&q=85',
-  'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600&q=85',
-]
-
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
+
+  const { settings } = useSiteSettings()
+  const { hero } = settings
+
+  const heroImages = [hero.slide1, hero.slide2, hero.slide3, hero.slide4]
 
   return (
     <section className="hero" ref={heroRef} id="home">
@@ -59,7 +57,7 @@ export default function Hero() {
           <Star size={14} fill="currentColor" />
         </motion.div>
 
-        {/* Urdu Name — the star of the show */}
+        {/* Urdu Name */}
         <motion.div
           className="hero__name"
           initial={{ opacity: 0, scale: 0.8 }}

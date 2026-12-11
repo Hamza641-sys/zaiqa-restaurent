@@ -1,32 +1,8 @@
 import { motion } from 'framer-motion'
 import { Award, Heart, Utensils, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useSiteSettings } from '../../context/SiteSettingsContext'
 import './Chef.css'
-
-// Using the actual chef images provided by the user
-const chefPhotos = [
-  {
-    id: 1,
-    src: '/chef1.jpg',
-    fallback: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80',
-    alt: 'Head Chef preparing Kabuli Pulao',
-    caption: 'Crafting the perfect Kabuli Pulao',
-  },
-  {
-    id: 2,
-    src: '/chef2.jpg',
-    fallback: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80',
-    alt: 'Chef serving traditional dishes',
-    caption: 'Every serving with care and passion',
-  },
-  {
-    id: 3,
-    src: '/chef3.jpg',
-    fallback: 'https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=600&q=80',
-    alt: 'Full meal tray presentation',
-    caption: 'The complete Zaiqa experience',
-  },
-]
 
 const values = [
   {
@@ -52,6 +28,30 @@ const values = [
 ]
 
 export default function ChefSection() {
+  const { settings } = useSiteSettings()
+  const { chef } = settings
+
+  const chefPhotos = [
+    {
+      id: 1,
+      src: chef.photo1,
+      alt: 'Head Chef preparing dishes',
+      caption: chef.photo1Caption,
+    },
+    {
+      id: 2,
+      src: chef.photo2,
+      alt: 'Chef serving traditional dishes',
+      caption: chef.photo2Caption,
+    },
+    {
+      id: 3,
+      src: chef.photo3,
+      alt: 'Full meal tray presentation',
+      caption: chef.photo3Caption,
+    },
+  ]
+
   return (
     <section className="chef-section section-padding" id="about">
       <div className="container">
@@ -87,7 +87,8 @@ export default function ChefSection() {
                     alt={photo.alt}
                     className="chef__photo"
                     onError={(e) => {
-                      ;(e.target as HTMLImageElement).src = photo.fallback
+                      ;(e.target as HTMLImageElement).src =
+                        'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80'
                     }}
                   />
                   <div className="chef__photo-caption">{photo.caption}</div>
@@ -114,28 +115,18 @@ export default function ChefSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <div className="chef__story-label">
-              <span>ذوالفقیف حسون</span> — Our Master Chef
+              <span>{chef.chefName}</span> — {chef.chefTitle}
             </div>
             <h3 className="chef__story-heading">
               Where Tradition Meets <br />
               <span className="text-gradient">Unforgettable Flavor</span>
             </h3>
-            <p className="chef__story-para">
-              At ذائقہ, every dish tells a story. Our head chef has spent over 15 years perfecting
-              the art of authentic Pakistani cuisine — from slow-cooked Kabuli Pulao to the bold,
-              smoky Karahi that keeps our customers coming back day after day.
-            </p>
-            <p className="chef__story-para">
-              Our specialty, the <strong>Kabuli Pulao</strong>, is lovingly prepared each morning
-              with hand-selected long-grain rice, slow-braised meat, sweet carrots, and plump raisins.
-              It's not just a dish — it's a tradition.
-            </p>
+            <p className="chef__story-para">{chef.storyPara1}</p>
+            <p className="chef__story-para">{chef.storyPara2}</p>
 
             <div className="chef__story-quote">
-              <blockquote>
-                "گھر کا ذائقہ باہر لے آیا — بس یہی ہماری کہانی ہے۔"
-              </blockquote>
-              <cite>— ذوالفقیف حسون, Founder & Head Chef</cite>
+              <blockquote>"{chef.quote}"</blockquote>
+              <cite>— {chef.chefName}, {chef.chefTitle}</cite>
             </div>
 
             <div className="chef__story-actions">

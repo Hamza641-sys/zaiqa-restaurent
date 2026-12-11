@@ -5,18 +5,32 @@ import Hero from '../components/Hero/Hero'
 import ChefSection from '../components/Chef/ChefSection'
 import { menuItems } from '../data/menu'
 import { useCart } from '../context/CartContext'
+import { useSiteSettings } from '../context/SiteSettingsContext'
 import toast from 'react-hot-toast'
 import './Home.css'
 
-// Featured dishes (top 6)
 const featured = menuItems.filter(d => d.isFeatured).slice(0, 6)
 
 export default function HomePage() {
-  const { addItem, openCart } = useCart()
+  const { addItem } = useCart()
+  const { settings } = useSiteSettings()
+
+  const getDishImage = (dish: typeof menuItems[0]) =>
+    settings.dishImages?.[dish.id] || dish.image
 
   const handleAdd = (dish: typeof menuItems[0]) => {
-    addItem({ id: dish.id, name: dish.name, price: dish.price, quantity: 1, image: dish.image, category: dish.category })
-    toast.success(`${dish.name} added!`, { icon: '🛒', style: { borderRadius: '12px', background: '#1f2937', color: '#fff' } })
+    addItem({
+      id: dish.id,
+      name: dish.name,
+      price: dish.price,
+      quantity: 1,
+      image: getDishImage(dish),
+      category: dish.category,
+    })
+    toast.success(`${dish.name} added!`, {
+      icon: '🛒',
+      style: { borderRadius: '12px', background: '#1f2937', color: '#fff' },
+    })
   }
 
   return (
@@ -47,13 +61,26 @@ export default function HomePage() {
                 whileHover={{ y: -8 }}
               >
                 <div className="featured__card-img-wrap">
-                  <img src={dish.image} alt={dish.name} className="featured__card-img" loading="lazy" />
+                  <img
+                    src={getDishImage(dish)}
+                    alt={dish.name}
+                    className="featured__card-img"
+                    loading="lazy"
+                    onError={e => {
+                      ;(e.target as HTMLImageElement).src =
+                        'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80'
+                    }}
+                  />
                   <div className="featured__card-overlay" />
                   <div className="featured__card-top">
-                    {dish.isSpicy && <span className="badge badge-red"><Flame size={10} /> Spicy</span>}
+                    {dish.isSpicy && (
+                      <span className="badge badge-red"><Flame size={10} /> Spicy</span>
+                    )}
                   </div>
                   <div className="featured__card-bottom">
-                    <span className="featured__card-rating"><Star size={13} fill="currentColor" /> {dish.rating}</span>
+                    <span className="featured__card-rating">
+                      <Star size={13} fill="currentColor" /> {dish.rating}
+                    </span>
                   </div>
                 </div>
                 <div className="featured__card-body">
@@ -105,7 +132,9 @@ export default function HomePage() {
             <div className="cta-banner__actions">
               <Link to="/menu" className="btn btn-primary cta-banner__btn">Order Online</Link>
               <Link to="/reservation" className="btn btn-white cta-banner__btn">Book a Table</Link>
-              <a href="tel:03335977007" className="btn btn-outline cta-banner__btn cta-banner__btn--call">📞 Call Us</a>
+              <a href="tel:03335977007" className="btn btn-outline cta-banner__btn cta-banner__btn--call">
+                📞 Call Us
+              </a>
             </div>
           </motion.div>
         </div>
