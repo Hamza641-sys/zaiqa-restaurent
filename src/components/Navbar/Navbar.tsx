@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ShoppingCart, Menu, X, Phone, ChevronDown } from 'lucide-react'
+import { ShoppingCart, Menu, X, Phone } from 'lucide-react'
 import { useCart } from '../../context/CartContext'
+import { useSiteSettings } from '../../context/SiteSettingsContext'
 import './Navbar.css'
 
 const navLinks = [
@@ -17,6 +18,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const { totalItems, toggleCart } = useCart()
+  const { settings } = useSiteSettings()
+  const { phone1 } = settings.restaurant
   const location = useLocation()
 
   useEffect(() => {
@@ -60,9 +63,9 @@ export default function Navbar() {
 
           {/* Right Actions */}
           <div className="navbar__actions">
-            <a href="tel:03335977007" className="navbar__phone">
+            <a href={`tel:${phone1.replace(/-/g,'')}`} className="navbar__phone">
               <Phone size={15} />
-              <span>0333-5977007</span>
+              <span>{phone1}</span>
             </a>
 
             <button className="navbar__cart-btn" onClick={toggleCart} aria-label="Open cart">
@@ -140,8 +143,8 @@ export default function Navbar() {
               </ul>
 
               <div className="navbar__mobile-footer">
-                <a href="tel:03335977007" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>
-                  <Phone size={16} /> 0333-5977007
+                <a href={`tel:${phone1.replace(/-/g,'')}`} className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>
+                  <Phone size={16} /> {phone1}
                 </a>
                 <Link to="/menu" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
                   Order Online

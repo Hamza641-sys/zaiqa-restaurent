@@ -19,8 +19,7 @@ export default function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
 
   const { settings } = useSiteSettings()
-  const { hero } = settings
-
+  const { hero, restaurant } = settings
   const heroImages = [hero.slide1, hero.slide2, hero.slide3, hero.slide4]
 
   return (
@@ -53,7 +52,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <Star size={14} fill="currentColor" />
-          <span>Authentic Pakistani Cuisine Since 2009</span>
+          <span>{hero.badge}</span>
           <Star size={14} fill="currentColor" />
         </motion.div>
 
@@ -80,9 +79,9 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.6 }}
         >
-          Where every bite tells a story of tradition, warmth, and authentic flavor.
+          {hero.mainTagline}
           <br />
-          <span className="hero__tagline-urdu">گھر جیسا ذائقہ — بازار جیسی رونق</span>
+          <span className="hero__tagline-urdu">{hero.urduTagline}</span>
         </motion.p>
 
         {/* CTA Buttons */}
@@ -99,7 +98,7 @@ export default function Hero() {
           <Link to="/reservation" className="btn btn-white hero__cta-secondary">
             Book a Table
           </Link>
-          <a href="tel:03335977007" className="btn btn-outline hero__cta-call">
+          <a href={`tel:${restaurant.phone1.replace(/-/g,'')}`} className="btn btn-outline hero__cta-call">
             <Phone size={18} />
             Call Now
           </a>
@@ -114,17 +113,17 @@ export default function Hero() {
         >
           <div className="hero__info-item">
             <Phone size={16} />
-            <span>0333-5977007 / 0336-9000480</span>
+            <span>{restaurant.phone1} / {restaurant.phone2}</span>
           </div>
           <div className="hero__info-sep">|</div>
           <div className="hero__info-item">
             <Clock size={16} />
-            <span>Open Daily: 11:00 AM – 11:00 PM</span>
+            <span>{restaurant.openingDays}: {restaurant.openingHours}</span>
           </div>
           <div className="hero__info-sep">|</div>
           <div className="hero__info-item">
             <MapPin size={16} />
-            <span>ذوالفقیف حسون، Pakistan</span>
+            <span>{restaurant.addressUrdu}</span>
           </div>
         </motion.div>
       </motion.div>
