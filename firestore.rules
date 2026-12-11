@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Orders - anyone can create, only admin reads/updates
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read, update, delete: if true; // tighten after adding auth
+    }
+
+    // Reservations - anyone can create
+    match /reservations/{resId} {
+      allow create: if true;
+      allow read, update, delete: if true;
+    }
+
+    // Contact messages - anyone can create
+    match /messages/{msgId} {
+      allow create: if true;
+      allow read, update, delete: if true;
+    }
+
+    // Menu items - public read
+    match /menuItems/{itemId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
