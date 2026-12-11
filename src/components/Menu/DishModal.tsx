@@ -14,6 +14,7 @@ export default function DishModal({ dish, onClose, onAddToCart }: Props) {
     <>
       <motion.div
         className="overlay"
+        style={{ zIndex: 199 }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -21,10 +22,11 @@ export default function DishModal({ dish, onClose, onAddToCart }: Props) {
       />
       <motion.div
         className="dish-modal"
-        initial={{ opacity: 0, scale: 0.85, y: 50 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.85, y: 50 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+        initial={{ opacity: 0, scale: 0.88, x: '-50%', y: '-44%' }}
+        animate={{ opacity: 1, scale: 1,    x: '-50%', y: '-50%' }}
+        exit={{   opacity: 0, scale: 0.88, x: '-50%', y: '-44%' }}
+        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+        style={{ top: '50%', left: '50%' }}
       >
         <button className="dish-modal__close" onClick={onClose}>
           <X size={20} />

@@ -241,12 +241,12 @@
   transform: translate(-50%, -50%);
   z-index: 220;
   width: min(500px, 94vw);
+  max-height: 88vh;
   background: var(--white);
   border-radius: var(--radius-xl);
-  overflow: hidden;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
-  max-height: 90vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
 }
 
 .order-modal__close {

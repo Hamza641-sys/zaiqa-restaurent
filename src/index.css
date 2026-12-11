@@ -256,9 +256,22 @@ h1, h2, h3, h4, h5, h6 {
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0,0,0,0.65);
   backdrop-filter: blur(4px);
   z-index: 40;
+}
+
+/* ─── Global Modal Base ─────────────────────────── */
+/* Any modal that needs perfect centering */
+.modal-centered {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 200;
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* ─── Divider ───────────────────────────────────── */

@@ -59,10 +59,11 @@ export default function OrderModal({ onClose }: Props) {
       />
       <motion.div
         className="order-modal"
-        initial={{ opacity: 0, scale: 0.9, y: 40 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 40 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+        initial={{ opacity: 0, scale: 0.88, x: '-50%', y: '-44%' }}
+        animate={{ opacity: 1, scale: 1,    x: '-50%', y: '-50%' }}
+        exit={{   opacity: 0, scale: 0.88, x: '-50%', y: '-44%' }}
+        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+        style={{ top: '50%', left: '50%' }}
       >
         <button className="order-modal__close" onClick={onClose}>
           <X size={20} />

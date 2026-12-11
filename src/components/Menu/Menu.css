@@ -267,12 +267,12 @@
   transform: translate(-50%, -50%);
   z-index: 200;
   width: min(560px, 94vw);
+  max-height: 88vh;
   background: var(--white);
   border-radius: var(--radius-xl);
-  overflow: hidden;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.3);
-  max-height: 90vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.3);
 }
 
 .dish-modal__close {

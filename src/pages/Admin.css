@@ -794,12 +794,14 @@
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 310;
-  max-width: min(800px, 90vw);
-  max-height: 85vh;
+  width: min(800px, 92vw);
+  max-height: 88vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .admin2__preview-modal img {

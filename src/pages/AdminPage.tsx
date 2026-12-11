@@ -785,7 +785,14 @@ function ImagePreviewModal({ src, onClose }: { src:string; onClose:()=>void }) {
   return (
     <>
       <motion.div className="overlay" style={{zIndex:300}} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={onClose} />
-      <motion.div className="admin2__preview-modal" initial={{opacity:0,scale:0.85}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:0.85}} transition={{type:'spring',stiffness:300,damping:25}}>
+      <motion.div
+        className="admin2__preview-modal"
+        initial={{ opacity: 0, scale: 0.88, x: '-50%', y: '-44%' }}
+        animate={{ opacity: 1, scale: 1,    x: '-50%', y: '-50%' }}
+        exit={{   opacity: 0, scale: 0.88, x: '-50%', y: '-44%' }}
+        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+        style={{ top: '50%', left: '50%' }}
+      >
         <img src={src} alt="Preview" />
         <button className="btn btn-primary admin2__preview-close" onClick={onClose}>Close</button>
       </motion.div>
